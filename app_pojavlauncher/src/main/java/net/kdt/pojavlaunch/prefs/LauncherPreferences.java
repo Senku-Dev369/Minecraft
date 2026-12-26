@@ -173,7 +173,9 @@ public class LauncherPreferences {
     private static int findBestResolution(Context context, boolean isDevicePowerful) {
         DisplayMetrics metrics = context.getResources().getDisplayMetrics();
         int minSide = Math.min(metrics.widthPixels, metrics.heightPixels);
-        int targetSide = isDevicePowerful ? 1080 : 720;
+        // Phones with 4GB RAM or less render at 540p for more FPS
+        boolean isLowEnd = Tools.getTotalDeviceMemory(context) <= 4096;
+        int targetSide = isDevicePowerful ? 1080 : (isLowEnd ? 540 : 720);
         if (minSide <= targetSide) return 100; // No need to scale down
 
         float ratio = (100f * targetSide / minSide);
